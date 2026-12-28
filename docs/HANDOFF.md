@@ -35,7 +35,7 @@ Workspace ban đầu trống và chưa có Git checkout. Đã khởi tạo ứng
 
 ## Việc còn lại
 
-1. Tải audio học thực tế vào ba transcript mẫu. Gộp nhánh `claude/english-companion-app` vào `main` sau khi xem lại.
+1. Nghe duyệt audio của ba bài mẫu. Database local đã có revision kèm MP3 tạo bằng Piper, công cụ nằm ở `storage/app/private/tts` và không thuộc Git. Hai giọng tiếng Anh huấn luyện từ dữ liệu CC BY-NC-SA, cần thay trước khi dùng thương mại. Gộp nhánh `claude/english-companion-app` vào `main` sau khi xem lại.
 2. Nếu được duyệt dùng API thật, cấu hình adapter, ngân sách tại nhà cung cấp và chạy integration test opt-in. Cache audio hiện dựa vào fingerprint yêu cầu, chưa chia sẻ kết quả giữa các phân đoạn tương đương.
 3. Kiểm tra trên Safari/iOS, Firefox và bằng trình đọc màn hình. Kiểm tra trường hợp trình duyệt chặn autoplay.
 4. Sáu nhóm bài đang cố định vì gắn với cách chia kế hoạch. Muốn thêm nhóm tùy ý cần quyết định cách chia phút cho nhóm mới. PWA và MP3 cả bài là phần mở rộng.
