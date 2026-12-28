@@ -66,7 +66,7 @@
 <summary>Bản chép lời song ngữ</summary>
 @forelse($segments as $segment)<article class="transcript-row" data-cue="{{ $segment->id }}">
 <span class="cue-number">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-<div>@if($segment->type === 'silence')<p>Khoảng nghỉ để nghĩ câu trả lời</p>
+<div>@if($segment->type === 'silence')<p>{{ str_starts_with($segments->get($loop->index - 1)?->language ?? '', 'en-') ? 'Khoảng lặng để nói theo' : 'Khoảng nghỉ để nghĩ câu trả lời' }}</p>
 @else <strong lang="{{ $segment->language }}">{{ $segment->spoken }}</strong>@if($segment->translation && ! str_ends_with($segments->get($loop->index + 1)?->spoken ?? '', $segment->translation))<p lang="vi">{{ $segment->translation }}</p>@endif @endif</div>
 </article>@empty<div class="empty-state"><p>Transcript đang được chuẩn bị.</p></div>@endforelse
 </details>

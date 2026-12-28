@@ -386,7 +386,8 @@ function renderTrack() {
     byId('seek').max = total;
     const panel = byId('transcript');
     if (transcriptOf !== manifest) panel.replaceChildren(panelHeader('Bản chép lời', () => setPanel('transcript', false, true)), ...manifest.segments.map((cue, at) => {
-        const label = cue.type === 'silence' ? 'Khoảng nghỉ luyện phản xạ' : cue.spoken;
+        const label = cue.type !== 'silence' ? cue.spoken
+            : manifest.segments[at - 1]?.language.startsWith('en-') ? 'Khoảng lặng để nói theo' : 'Khoảng nghỉ luyện phản xạ';
         const button = control(label + (cue.translation && !manifest.segments[at + 1]?.spoken?.endsWith(cue.translation) ? ' · ' + cue.translation : ''), () => moveSegment(at));
         const row = document.createElement('article');
         row.append(button);
