@@ -51,6 +51,21 @@ Studio nhận một đối tượng JSON với vị trí phân đoạn theo th�
 
 Bản nhập luôn là bản nháp. JSON xuất chứa kịch bản và cấu hình khoảng nghỉ. MP3 vẫn lưu riêng.
 
+## Tạo bài từ Lộ trình
+
+Editor mở trang Lộ trình và bấm “Tạo bài” ở một ngày, hoặc nút đầu tuần để tạo mọi ngày còn trống. Ứng dụng ghép kịch bản từ `resources/scripts/roadmap.txt`, tạo MP3 bằng Piper ngay trên máy rồi để bài ở dạng nháp chờ xuất bản. Tiến trình nền tự khởi động, không cần chạy queue worker. Nếu bị ngắt, mở lại trang Lộ trình để làm tiếp phần còn thiếu.
+
+Nội dung có sẵn cho tuần 1 đến 12. Đổi tên tuần hoặc mô tả ngày không làm đổi các câu trong kịch bản, cần sửa cả `roadmap.txt`. Tuần thêm mới chưa có nội dung nên không có nút.
+
+Cài giọng đọc một lần. Mỗi giọng gồm file `.onnx` và `.onnx.json`, tải từ kho `rhasspy/piper-voices`: `vi_VN-vais1000-medium`, `en_US-hfc_female-medium`, `en_US-ryan-medium`. Kiểm tra giấy phép từng giọng trước khi dùng thương mại.
+
+~~~powershell
+python -m venv storage/app/private/tts/venv
+storage/app/private/tts/venv/Scripts/python -m pip install -r tools/speech/requirements.txt
+~~~
+
+Đặt giọng vào `storage/app/private/tts/voices`, hoặc chỉ đường dẫn khác bằng `COMPANION_SPEECH_PYTHON` và `COMPANION_SPEECH_VOICES`.
+
 ## Kiểm thử
 
 ~~~powershell

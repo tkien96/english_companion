@@ -21,7 +21,7 @@
 @php($states = ['queued'=>'Trong hàng đợi','running'=>'Đang xử lý','succeeded'=>'Đã xử lý','failed'=>'Thất bại','cancelled'=>'Đã hủy','stale'=>'Bản nháp đã thay đổi'])
 <ul>
 @foreach($generations as $generation)
-<li>#{{ $generation->id }} · {{ $generation->kind === 'text' ? 'Kịch bản' : 'Audio' }} · {{ $states[$generation->status] }} · {{ $generation->characters }} ký tự
+<li>#{{ $generation->id }} · {{ ['text' => 'Kịch bản', 'speech' => 'Audio', 'lesson' => 'Bài theo lộ trình'][$generation->kind] }} · {{ $states[$generation->status] }} · {{ $generation->characters }} ký tự
 @if($generation->status === 'queued')
 <form method="post" action="/studio/generate/{{ $generation->id }}/cancel">@csrf<button>Hủy</button></form>
 @endif

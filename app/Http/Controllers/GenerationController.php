@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Contracts\SpeechGenerationProvider;
 use App\Contracts\TextGenerationProvider;
 use App\Jobs\GenerateLessonMaterial;
+use App\Services\LessonProduction;
+use App\Services\LocalSpeech;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -25,6 +27,17 @@ class GenerationController extends Controller
             mb_strlen(json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)));
 
         return back()->with('notice', 'Đã ghi nhận yêu cầu tạo kịch bản.');
+    }
+
+    public function lessons(Request $request, int $week, LessonProduction $production, LocalSpeech $speech)
+    {
+        abort_unless($request->user()->editor, 403);
+        abort_unless($speech->ready(), 503, 'Chưa cài giọng đọc trên máy này.');
+        abort_unless(DB::table('weeks')->where('id', $week)->exists(), 404);
+        $data = $request->validate(['day' => 'nullable|integer|between:1,7']);
+        $count = $production->request($request->user()->id, $week, isset($data['day']) ? (int) $data['day'] : null);
+
+        return redirect('/roadmap')->with('notice', $count ? 'Đang tạo '.$count.' bài. Bạn có thể nghe bài khác trong lúc chờ.' : 'Không có ngày nào cần tạo bài.');
     }
 
     public function approve(Request $request, int $revision)

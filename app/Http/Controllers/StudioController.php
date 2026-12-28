@@ -6,7 +6,6 @@ use App\Services\Mp3Assets;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class StudioController extends Controller
@@ -71,12 +70,7 @@ class StudioController extends Controller
             abort_if(isset($data['id']) && ! $existing, 404);
             $asset = [];
             if ($data['type'] === 'silence') {
-                $size = $data['pause'] * 16;
-                $wav = 'RIFF'.pack('V', 36 + $size).'WAVEfmt '.pack('VvvVVvv', 16, 1, 1, 8000, 16000, 2, 16)
-                    .'data'.pack('V', $size).str_repeat("\0", $size);
-                $path = 'audio/'.Str::uuid().'.wav';
-                Storage::disk('local')->put($path, $wav);
-                $asset = ['path' => $path, 'duration' => $data['pause'], 'silence_ms' => $data['pause']];
+                $asset = $mp3->silence($data['pause']);
             } elseif ($file = $request->file('audio')) {
                 $asset = $mp3->store($file->getPathname());
             } elseif ($existing && ($existing->spoken !== ($data['spoken'] ?? '') || $existing->type !== $data['type']

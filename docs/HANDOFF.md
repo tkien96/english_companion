@@ -59,3 +59,10 @@ Workspace ban đầu trống và chưa có Git checkout. Đã khởi tạo ứng
 - Sửa lỗi: bấm phát ngay sau khi tải trang có thể bị vị trí đã lưu ghi đè.
 - Migration mới: `2026_01_01_000006`. Database local đã được migrate, bản trước đó nằm ở `storage/app/private/backups/`.
 - PHPUnit 9 test / 160 assertions đạt trên SQLite và MySQL 8.4.11. Playwright 6 kịch bản đạt trên Chrome và Edge, gồm mất mạng, tự chuyển bài, lặp và nghe ôn. Năm màn hình được sửa không tràn ngang ở 320, 390, 768 và 1280 px.
+
+## Đợt 28/12/2026 · Tạo bài từ Lộ trình
+
+- Nút ở `/roadmap` ghi yêu cầu vào `generation_requests` với `kind = lesson`. `App\Services\LessonProduction` khởi động lệnh nền `lessons:produce`, khóa bằng `lesson-worker.lock`, làm tuần tự và tiếp tục từ phân đoạn chưa có audio.
+- `RoadmapScripts` ghép kịch bản từ `resources/scripts/roadmap.txt`, nội dung soạn sẵn cho 84 ngày, không gọi AI lúc bấm. Bản dịch là phân đoạn riêng. Câu tiếng Việt không chứa cụm tiếng Anh, vì giọng Việt của Piper đọc tiếng Anh kém.
+- `LocalSpeech` gọi `tools/speech/speak.py`. Bài dừng ở bản nháp, editor nghe thử rồi xuất bản.
+- PHPUnit 13 test và Playwright 6 kịch bản trên Chrome đạt. Đã bấm nút thật trên bản sao dữ liệu: bài 27 phân đoạn xong sau khoảng 15 giây. Chưa có người nghe duyệt giọng đọc của 84 ngày.

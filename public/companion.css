@@ -245,3 +245,7 @@ dialog{width:min(420px,calc(100% - 32px));color:var(--ink);background:var(--surf
 dialog::backdrop{background:var(--scrim)}
 .dialog-actions{justify-content:flex-end}
 .card.empty-state{padding:var(--s5)}
+.day-production{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+.day-production:not(:has(*)){display:none}
+.week-info+.day-production{padding-bottom:var(--s3)}
+.day-row .day-production{margin-top:var(--s1,4px)}

@@ -69,6 +69,7 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::get('/studio/{revision}/export', [ScriptController::class, 'export'])->whereNumber('revision');
     Route::post('/studio/generate/text', [GenerationController::class, 'text'])->middleware('throttle:10,1');
     Route::post('/studio/generate/speech/{segment}', [GenerationController::class, 'speech'])->whereNumber('segment')->middleware('throttle:20,1');
+    Route::post('/roadmap/{week}/lessons', [GenerationController::class, 'lessons'])->whereNumber('week')->middleware('throttle:30,1');
     Route::post('/studio/generate/{generation}/cancel', [GenerationController::class, 'cancel'])->whereNumber('generation');
     Route::post('/studio/{revision}/approve', [GenerationController::class, 'approve'])->whereNumber('revision');
     Route::get('/studio/preview/{segment}', [LearningController::class, 'previewAudio'])->whereNumber('segment');

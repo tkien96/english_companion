@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\LessonProduction;
+use App\Services\LocalSpeech;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -134,11 +136,16 @@ class LearningController extends Controller
         return view('learning', ['page' => 'library', 'lessons' => $lessons->paginate(20)->withQueryString()]);
     }
 
-    public function roadmap(Request $request)
+    public function roadmap(Request $request, LessonProduction $production, LocalSpeech $speech)
     {
+        $editor = $request->user()->editor;
+        if ($editor) {
+            $production->startWorker();
+        }
         $roadmapCoverage = $this->roadmapCoverage($request->user()->id);
 
-        return view('learning', ['page' => 'roadmap', 'roadmapCoverage' => $roadmapCoverage, 'weeks' => DB::table('weeks')->orderBy('id')->get(),
+        return view('learning', ['page' => 'roadmap', 'production' => $editor ? $production->states() : collect(), 'canProduce' => $editor && $speech->ready(),
+            'roadmapCoverage' => $roadmapCoverage, 'weeks' => DB::table('weeks')->orderBy('id')->get(),
             'days' => DB::table('roadmap_days')->orderBy('number')->get()->groupBy('week_id'),
             'lessons' => $this->releasedLessons()->orderBy('day')->get()->groupBy('week_id')]);
     }

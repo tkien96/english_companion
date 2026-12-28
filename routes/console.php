@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use App\Services\LessonProduction;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
 
@@ -17,3 +18,6 @@ Artisan::command('companion:user {email} {--editor}', function () {
 
     return 0;
 });
+
+Artisan::command('lessons:produce', fn (LessonProduction $production) => $production->work())
+    ->purpose('Create the lessons requested on the roadmap');

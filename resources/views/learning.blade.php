@@ -37,14 +37,16 @@
 <h1>Lộ trình {{ $weeks->count() }} tuần</h1>
 <div class="week-list">
 @foreach($weeks as $week)
-<details class="week-panel" @if($loop->first) open @endif>
+<details class="week-panel" id="week-{{ $week->id }}" @if($loop->first) open @endif>
 <summary>Tuần {{ $week->id }} · {{ $week->title }}</summary>
 <p class="week-info">{{ $week->objective }}</p>
+@include('roadmap-production', ['day' => null])
 @foreach($days[$week->id] ?? [] as $day)
 <div class="day-row"><strong>Ngày {{ $day->number }}</strong><div><p>{{ $day->description }}</p>
 @foreach(($lessons[$week->id] ?? collect())->where('day', $day->number) as $lesson)
 <div><a href="/lessons/{{ $lesson->id }}">{{ $lesson->title }}</a> <small>{{ ($roadmapCoverage[$lesson->id] ?? 0) >= 95 ? 'Đã nghe xong' : (($roadmapCoverage[$lesson->id] ?? 0) > 0 ? 'Đang nghe' : 'Chưa nghe') }}</small></div>
 @endforeach
+@include('roadmap-production')
 </div></div>
 @endforeach</details>@endforeach
 </div>

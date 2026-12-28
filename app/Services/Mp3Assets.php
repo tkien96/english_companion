@@ -27,4 +27,15 @@ class Mp3Assets
 
         return ['path' => $path, 'duration' => $duration, 'silence_ms' => null];
     }
+
+    public function silence(int $milliseconds): array
+    {
+        $size = $milliseconds * 16;
+        $wav = 'RIFF'.pack('V', 36 + $size).'WAVEfmt '.pack('VvvVVvv', 16, 1, 1, 8000, 16000, 2, 16)
+            .'data'.pack('V', $size).str_repeat("\0", $size);
+        $path = 'audio/'.Str::uuid().'.wav';
+        abort_unless(Storage::disk('local')->put($path, $wav), 500);
+
+        return ['path' => $path, 'duration' => $milliseconds, 'silence_ms' => $milliseconds];
+    }
 }

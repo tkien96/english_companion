@@ -532,6 +532,21 @@ document.addEventListener('play', event => {
     });
 }, true);
 
+// Lessons being produced: refresh only their status, so open weeks and playback stay as they are.
+setInterval(() => {
+    if (document.hidden || !document.querySelector('[data-producing]')) return;
+    const current = navigation;
+    fetch('/roadmap').then(async response => {
+        if (!response.ok || response.redirected) return;
+        const fresh = new DOMParser().parseFromString(await response.text(), 'text/html');
+        if (current !== navigation) return;
+        for (const area of document.querySelectorAll('[data-production]')) {
+            const next = fresh.querySelector(`[data-production="${area.dataset.production}"]`);
+            if (next && next.innerHTML !== area.innerHTML) area.replaceChildren(...next.childNodes);
+        }
+    }).catch(() => {});
+}, 3000);
+
 async function navigate(url, push) {
     const current = ++navigation;
     const response = await fetch(url);
@@ -624,6 +639,10 @@ document.addEventListener('submit', event => {
             return;
         }
         if (current !== navigation) return;
+        for (const week of byId('content').querySelectorAll('.week-panel[id][open]')) {
+            const next = content.querySelector('#' + week.id);
+            if (next) next.open = true;
+        }
         byId('content').replaceChildren(...content.childNodes);
         document.title = view.title;
         refreshResume();
