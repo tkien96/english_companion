@@ -1,0 +1,254 @@
+# Nội dung gốc cho nút "Tạo bài" ở trang Lộ trình. App\Services\RoadmapScripts ghép thành kịch bản từng ngày.
+# P câu tiếng Anh | nghĩa | cách dùng      S tình huống | câu tiếng Anh | nghĩa      D hội thoại | tóm tắt
+# Cột tiếng Việt chỉ viết tiếng Việt, vì cả câu được đọc bằng giọng Việt.
+
+== 1
+P Hi, I'm Kiên. I'm new here. | Chào bạn, mình là Kiên. Mình mới vào làm. | Câu mở đầu ngắn khi gặp đồng nghiệp lần đầu.
+P I work as a web developer. | Tôi làm lập trình viên web. | Dùng mẫu này để nói chức danh của mình.
+P I've been in this role for two years. | Tôi làm vị trí này được hai năm. | Mẫu này nói về việc bắt đầu trong quá khứ và vẫn đang tiếp tục.
+P I'm responsible for the CRM system. | Tôi phụ trách hệ thống CRM. | Mẫu này nêu phần việc mình chịu trách nhiệm.
+P It's nice to meet you all. | Rất vui được gặp mọi người. | Câu kết thân thiện khi giới thiệu trước cả nhóm.
+P I get up at half past six. | Tôi thức dậy lúc sáu giờ rưỡi. | Thói quen lặp lại hằng ngày dùng thì hiện tại đơn.
+P I usually have breakfast at home. | Tôi thường ăn sáng ở nhà. | Từ chỉ mức độ thường xuyên đứng trước động từ chính.
+P It takes me thirty minutes to get to work. | Tôi mất ba mươi phút để đến chỗ làm. | Mẫu này nói một việc tốn bao nhiêu thời gian.
+P I check my messages before I start coding. | Tôi xem tin nhắn trước khi bắt đầu viết mã. | Nối hai việc theo thứ tự trước và sau.
+P I try to finish work by six. | Tôi cố gắng xong việc trước sáu giờ. | Mẫu này nói điều mình cố gắng làm, kèm thời hạn.
+P I use a code editor every day. | Tôi dùng trình soạn mã mỗi ngày. | Nói về công cụ quen thuộc bằng thì hiện tại đơn.
+P We use this tool to track our tasks. | Chúng tôi dùng công cụ này để theo dõi công việc. | Phần sau của câu cho biết mục đích sử dụng.
+P I take care of the customer database. | Tôi lo phần cơ sở dữ liệu khách hàng. | Cách nói tự nhiên về việc mình trông nom.
+P Part of my job is fixing bugs. | Một phần công việc của tôi là sửa lỗi. | Dùng khi muốn kể một trong nhiều nhiệm vụ.
+P I also help with testing. | Tôi cũng hỗ trợ kiểm thử. | Thêm một việc phụ bên cạnh việc chính.
+P I work closely with the sales team. | Tôi phối hợp chặt chẽ với nhóm bán hàng. | Mẫu này nói về người mình thường làm việc cùng.
+P Mai is in charge of the warehouse. | Mai phụ trách kho hàng. | Mẫu này giới thiệu người đứng đầu một mảng việc.
+P My manager's name is Alex. | Quản lý của tôi tên là Alex. | Cách đơn giản để giới thiệu tên một người.
+P There are five people on my team. | Nhóm tôi có năm người. | Dùng để nói số lượng người trong nhóm.
+P She sits next to the accounting department. | Cô ấy ngồi cạnh phòng kế toán. | Mẫu này chỉ vị trí của một người trong văn phòng.
+P Our company sells electronic components. | Công ty chúng tôi bán linh kiện điện tử. | Câu ngắn nhất để nói công ty làm gì.
+P We have about two hundred employees. | Chúng tôi có khoảng hai trăm nhân viên. | Thêm từ chỉ mức gần đúng trước con số.
+P Our head office is in Hanoi. | Trụ sở chính của chúng tôi ở Hà Nội. | Mẫu này nói nơi đặt văn phòng.
+P The sales team sends us new requests every week. | Nhóm bán hàng gửi yêu cầu mới cho chúng tôi mỗi tuần. | Mô tả cách hai nhóm phối hợp đều đặn.
+P We share updates in a short meeting. | Chúng tôi chia sẻ tiến độ trong một buổi họp ngắn. | Dùng để kể cách cả nhóm trao đổi thông tin.
+D Mai: Hi, are you new here? Kiên: Yes, I am. I'm Kiên from the CRM team. | Mai hỏi có phải Kiên mới vào không. Kiên nói mình thuộc nhóm CRM.
+D Mai: What do you do every morning? Kiên: I check my messages, and then I start coding. | Mai hỏi buổi sáng Kiên làm gì. Kiên xem tin nhắn rồi bắt đầu viết mã.
+D Mai: Who do you work with? Kiên: I work closely with the sales team. | Mai hỏi Kiên làm việc với ai. Kiên phối hợp chặt chẽ với nhóm bán hàng.
+D Mai: What does your company do? Kiên: We sell electronic components. | Mai hỏi công ty Kiên làm gì. Kiên nói công ty bán linh kiện điện tử.
+
+== 2
+P I start work at nine. | Tôi bắt đầu làm việc lúc chín giờ. | Giờ giấc cố định dùng thì hiện tại đơn.
+P First, I read my email. | Đầu tiên, tôi đọc email. | Mở đầu bằng từ chỉ thứ tự để người nghe dễ theo dõi.
+P Then I pick a task from the board. | Sau đó tôi chọn một việc trên bảng. | Dùng để kể việc tiếp theo.
+P I'm working on the search page today. | Hôm nay tôi đang làm trang tìm kiếm. | Việc đang làm trong hôm nay dùng thì hiện tại tiếp diễn.
+P I push my code before lunch. | Tôi đẩy mã lên trước giờ ăn trưa. | Thêm mốc thời gian ở cuối câu.
+P I need to update my local branch. | Tôi cần cập nhật nhánh trên máy mình. | Mẫu này nói việc cần phải làm.
+P I'm going to write some tests this afternoon. | Chiều nay tôi sẽ viết vài bài kiểm thử. | Mẫu này nói kế hoạch đã định sẵn.
+P I'm waiting for a code review. | Tôi đang chờ người khác xem mã. | Dùng khi công việc phụ thuộc vào người khác.
+P I've just finished the login form. | Tôi vừa làm xong biểu mẫu đăng nhập. | Mẫu này nói việc vừa hoàn thành ngay trước đó.
+P I'll continue with it tomorrow. | Ngày mai tôi sẽ làm tiếp. | Dùng khi hẹn làm tiếp một việc còn dở.
+S Bạn muốn nói mình bắt đầu ngày làm việc thế nào. | I start my day with a cup of coffee and a short plan. | Tôi bắt đầu ngày bằng một ly cà phê và một kế hoạch ngắn.
+S Đồng nghiệp hỏi bạn đang bận gì. | I'm fixing a small bug on the order page. | Tôi đang sửa một lỗi nhỏ ở trang đơn hàng.
+S Bạn cần yên tĩnh để tập trung. | I need an hour to focus on this task. | Tôi cần một tiếng để tập trung cho việc này.
+S Bạn kể kế hoạch buổi chiều. | After lunch, I'm going to test the new feature. | Sau bữa trưa, tôi sẽ kiểm thử tính năng mới.
+S Cuối ngày, bạn báo việc còn dở. | It's almost done. I'll finish it in the morning. | Việc gần xong rồi. Sáng mai tôi sẽ hoàn thành.
+D Mai: What are you working on today? Kiên: I'm working on the search page. | Mai hỏi hôm nay Kiên làm gì. Kiên đang làm trang tìm kiếm.
+D Mai: When do you usually push your code? Kiên: I usually push it before lunch. | Mai hỏi Kiên thường đẩy mã lên khi nào. Kiên thường làm trước giờ ăn trưa.
+D Mai: Is the login form ready? Kiên: Yes, I've just finished it. | Mai hỏi biểu mẫu đăng nhập xong chưa. Kiên vừa làm xong.
+
+== 3
+P Could you say that again, please? | Bạn nói lại giúp tôi được không? | Cách lịch sự để nhờ nhắc lại.
+P Could you speak a little more slowly? | Bạn nói chậm hơn một chút được không? | Dùng khi người nói quá nhanh.
+P What does this word mean? | Từ này nghĩa là gì? | Câu hỏi nghĩa đơn giản và thông dụng nhất.
+P Do you mean the old version? | Ý bạn là phiên bản cũ phải không? | Dùng để kiểm tra mình hiểu đúng ý chưa.
+P Let me check that I understand. | Để tôi kiểm tra xem mình hiểu đúng chưa. | Nói câu này trước khi nhắc lại ý của người khác.
+P So you want a new report, right? | Vậy bạn muốn một báo cáo mới, đúng không? | Thêm từ xác nhận ở cuối câu để hỏi lại.
+P Can I ask you a quick question? | Tôi hỏi nhanh một câu được không? | Câu mở lời lịch sự trước khi hỏi.
+P How do I open this file? | Tôi mở tệp này bằng cách nào? | Mẫu này dùng để hỏi cách làm.
+P Which one should I use? | Tôi nên dùng cái nào? | Dùng khi có vài lựa chọn và cần lời khuyên.
+P Sorry, I didn't catch the last part. | Xin lỗi, tôi chưa nghe kịp phần cuối. | Cho người nói biết chính xác đoạn mình bỏ lỡ.
+S Bạn nghe không rõ trong cuộc gọi. | Sorry, the line is bad. Could you repeat that? | Xin lỗi, đường truyền kém. Bạn nhắc lại được không?
+S Bạn cần xác nhận ngày hẹn. | Just to confirm, the meeting is on Friday, right? | Xin xác nhận lại, buổi họp vào thứ sáu đúng không?
+S Bạn chưa hiểu một yêu cầu. | Could you give me an example? | Bạn cho tôi một ví dụ được không?
+S Bạn muốn biết ai phụ trách. | Who should I talk to about this? | Tôi nên trao đổi với ai về việc này?
+S Bạn đã hiểu và muốn cảm ơn. | That makes sense now. Thank you. | Giờ thì tôi hiểu rồi. Cảm ơn bạn.
+D Mai: Please send the file by noon. Kiên: Sorry, could you say that again? | Mai nhờ gửi tệp trước buổi trưa. Kiên xin nhắc lại.
+D Mai: We need to change the form. Kiên: Do you mean the order form? | Mai nói cần đổi biểu mẫu. Kiên hỏi có phải biểu mẫu đặt hàng không.
+D Mai: Can I ask you a quick question? Kiên: Sure. What do you need? | Mai xin hỏi nhanh một câu. Kiên đồng ý và hỏi Mai cần gì.
+
+== 4
+P Could you help me with this? | Bạn giúp tôi việc này được không? | Lời nhờ lịch sự dùng được trong hầu hết trường hợp.
+P Do you have a minute? | Bạn có rảnh một phút không? | Hỏi trước để không làm phiền người khác.
+P Sure, no problem. | Được chứ, không vấn đề gì. | Câu nhận lời thân thiện.
+P I'm a bit busy right now. | Hiện giờ tôi hơi bận. | Cách từ chối nhẹ nhàng, chưa nói không hẳn.
+P Can I get back to you later? | Tôi trả lời bạn sau được không? | Dùng khi cần thêm thời gian trước khi trả lời.
+P Thanks for your help. | Cảm ơn bạn đã giúp. | Lời cảm ơn ngắn sau khi được hỗ trợ.
+P Could you take a look at my code? | Bạn xem giúp mã của tôi được không? | Dùng khi muốn nhờ ai đó xem qua.
+P That's a good idea. | Ý đó hay đấy. | Phản hồi tích cực với đề xuất của người khác.
+P I think we should test it first. | Tôi nghĩ mình nên kiểm thử trước. | Cách nêu đề xuất nhẹ nhàng.
+P Let me know if you need anything. | Cần gì thì cho tôi biết nhé. | Câu kết để tỏ ý sẵn sàng giúp đỡ.
+S Bạn cần người xem lại tài liệu. | Could you check this document before I send it? | Bạn kiểm tra tài liệu này trước khi tôi gửi được không?
+S Bạn không thể giúp ngay. | I can help you after this call. | Tôi có thể giúp bạn sau cuộc gọi này.
+S Đồng nghiệp làm rất tốt. | Great work on the new report. | Báo cáo mới làm tốt lắm.
+S Bạn góp ý một cách nhẹ nhàng. | It looks good, but the title is too long. | Trông ổn rồi, nhưng tiêu đề hơi dài.
+S Bạn lỡ trả lời chậm. | Sorry for the late reply. | Xin lỗi vì trả lời muộn.
+D Mai: Do you have a minute? Kiên: Sure. What's up? | Mai hỏi Kiên có rảnh không. Kiên nói có và hỏi có chuyện gì.
+D Mai: Could you help me with this report? Kiên: I'm a bit busy now. Can I help you at three? | Mai nhờ giúp làm báo cáo. Kiên đang bận và hẹn giúp lúc ba giờ.
+D Mai: Thanks for your help. Kiên: You're welcome. Let me know if you need anything. | Mai cảm ơn Kiên. Kiên nói cần gì cứ cho biết.
+
+== 5
+P What problem are we trying to solve? | Chúng ta đang cố giải quyết vấn đề gì? | Câu hỏi nên đặt ra trước khi bàn giải pháp.
+P The user needs to find a customer quickly. | Người dùng cần tìm khách hàng thật nhanh. | Nêu nhu cầu của người dùng, chưa nói đến cách làm.
+P First, the customer sends a request. | Đầu tiên, khách hàng gửi yêu cầu. | Mở đầu khi mô tả một quy trình.
+P After that, sales creates a quote. | Sau đó, nhóm bán hàng tạo báo giá. | Nối sang bước kế tiếp của quy trình.
+P When the order is approved, the system sends an email. | Khi đơn được duyệt, hệ thống gửi email. | Mẫu này nói việc xảy ra khi có một điều kiện.
+P This field is required. | Trường này bắt buộc phải nhập. | Cách nói ngắn về quy tắc nhập liệu.
+P Is this in scope? | Việc này có nằm trong phạm vi không? | Dùng để làm rõ việc nào thuộc dự án.
+P We can do that in the next phase. | Mình có thể làm việc đó ở giai đoạn sau. | Cách hoãn một yêu cầu mà vẫn lịch sự.
+P Who can edit this record? | Ai được sửa bản ghi này? | Câu hỏi về quyền sử dụng trong hệ thống.
+P Let's write that down as a requirement. | Hãy ghi điều đó thành một yêu cầu. | Dùng để chốt điều vừa thống nhất.
+S Bạn cần biết việc nào quan trọng nhất. | Which feature is the most important? | Tính năng nào quan trọng nhất?
+S Bạn muốn biết điều gì xảy ra khi thiếu dữ liệu. | What happens if the phone number is missing? | Nếu thiếu số điện thoại thì sao?
+S Bạn tóm tắt quy trình. | So the manager approves the quote before we send it. | Vậy quản lý duyệt báo giá trước khi mình gửi.
+S Yêu cầu nằm ngoài phạm vi. | That's a good idea, but it's out of scope for now. | Ý hay đấy, nhưng hiện nằm ngoài phạm vi.
+S Bạn muốn có dữ liệu mẫu. | Could you send me some sample data? | Bạn gửi tôi ít dữ liệu mẫu được không?
+D Mai: We need a new customer form. Kiên: What problem are we trying to solve? | Mai cần một biểu mẫu khách hàng mới. Kiên hỏi vấn đề cần giải quyết là gì.
+D Mai: Can we add a chat box too? Kiên: We can do that in the next phase. | Mai hỏi có thêm khung trò chuyện được không. Kiên đề nghị làm ở giai đoạn sau.
+D Mai: Who can edit this record? Kiên: Only the manager can edit it. | Mai hỏi ai được sửa bản ghi. Kiên nói chỉ quản lý được sửa.
+
+== 6
+P I found a bug on the order page. | Tôi phát hiện một lỗi ở trang đơn hàng. | Câu mở đầu khi báo lỗi, nêu luôn vị trí.
+P The page doesn't load. | Trang không tải được. | Mô tả hiện tượng bằng thì hiện tại đơn.
+P It works on my machine. | Trên máy tôi thì chạy được. | Dùng để cho biết lỗi không xuất hiện ở đâu.
+P Can you reproduce the problem? | Bạn có làm lỗi xuất hiện lại được không? | Câu hỏi quan trọng khi bắt đầu tìm lỗi.
+P It happens when I click the save button. | Lỗi xảy ra khi tôi bấm nút lưu. | Mẫu này nêu thao tác gây ra lỗi.
+P The error started yesterday. | Lỗi bắt đầu từ hôm qua. | Thời điểm bắt đầu giúp khoanh vùng thay đổi.
+P I think the cause is a wrong date format. | Tôi nghĩ nguyên nhân là sai định dạng ngày. | Nêu phỏng đoán mà chưa khẳng định chắc chắn.
+P Let's check the logs. | Hãy xem nhật ký hệ thống. | Đề xuất bước kiểm tra tiếp theo.
+P I fixed it by changing one line. | Tôi sửa được bằng cách đổi một dòng. | Mẫu này nêu cách mình đã xử lý.
+P Please try again now. | Bạn thử lại nhé. | Nhờ người báo lỗi kiểm tra sau khi sửa.
+S Khách hàng nói hệ thống chậm. | How long does the page take to open? | Trang mất bao lâu để mở?
+S Bạn cần thêm thông tin về lỗi. | Could you send me a screenshot? | Bạn gửi tôi ảnh chụp màn hình được không?
+S Bạn chưa tìm ra nguyên nhân. | I'm still looking into it. | Tôi vẫn đang tìm hiểu.
+S Có cách làm tạm trong lúc chờ sửa. | For now, please use the old form. | Tạm thời bạn dùng biểu mẫu cũ nhé.
+S Lỗi đã được xử lý xong. | The problem is fixed. Thanks for reporting it. | Lỗi đã được sửa. Cảm ơn bạn đã báo.
+D Mai: The page doesn't load. Kiên: When did it start? | Mai báo trang không tải được. Kiên hỏi lỗi bắt đầu khi nào.
+D Mai: Can you reproduce the problem? Kiên: Yes. It happens when I click save. | Mai hỏi có làm lỗi lặp lại được không. Kiên nói lỗi xảy ra khi bấm lưu.
+D Mai: Did you find the cause? Kiên: Yes, it was a wrong date format. | Mai hỏi đã tìm ra nguyên nhân chưa. Kiên nói do sai định dạng ngày.
+
+== 7
+P Yesterday, I finished the export feature. | Hôm qua, tôi đã xong tính năng xuất dữ liệu. | Việc đã xong trong quá khứ dùng thì quá khứ đơn.
+P Today, I'll work on the import page. | Hôm nay, tôi sẽ làm trang nhập dữ liệu. | Nêu việc sẽ làm trong ngày.
+P I'm on track. | Tôi đang đúng tiến độ. | Câu báo cáo ngắn khi mọi việc ổn.
+P I'm a little behind schedule. | Tôi hơi chậm tiến độ. | Báo sớm việc chậm để nhóm kịp điều chỉnh.
+P I'm blocked by a server issue. | Tôi đang bị vướng vì sự cố máy chủ. | Dùng khi có trở ngại khiến mình không làm tiếp được.
+P It's about eighty percent done. | Việc đã xong khoảng tám mươi phần trăm. | Dùng con số để người nghe dễ hình dung.
+P When is the deadline? | Hạn chót là khi nào? | Câu hỏi về thời hạn.
+P It's due on Thursday. | Hạn là thứ năm. | Cách nói thời hạn ngắn gọn.
+P I need two more days. | Tôi cần thêm hai ngày. | Xin thêm thời gian bằng con số cụ thể.
+P I'll send you an update by five. | Tôi sẽ gửi cập nhật cho bạn trước năm giờ. | Hứa một mốc thời gian rõ ràng.
+S Quản lý hỏi việc đến đâu rồi. | The main part is done. I'm testing it now. | Phần chính đã xong. Tôi đang kiểm thử.
+S Bạn biết mình sẽ trễ hạn. | I don't think I can finish it by Friday. | Tôi nghĩ mình không kịp xong trước thứ sáu.
+S Bạn cần ai đó gỡ vướng. | I need access to the server to continue. | Tôi cần quyền vào máy chủ để làm tiếp.
+S Công việc xong sớm. | I finished earlier than I expected. | Tôi xong sớm hơn dự kiến.
+S Bạn nhắc hạn cho đồng nghiệp. | Just a reminder, the report is due tomorrow. | Nhắc bạn là báo cáo đến hạn vào ngày mai.
+D Mai: How is the import page going? Kiên: It's about eighty percent done. | Mai hỏi trang nhập dữ liệu đến đâu. Kiên nói xong khoảng tám mươi phần trăm.
+D Mai: Is anything blocking you? Kiên: Yes, I'm waiting for server access. | Mai hỏi có vướng gì không. Kiên đang chờ quyền vào máy chủ.
+D Mai: Can you finish it by Friday? Kiên: I need one more day. Is Monday okay? | Mai hỏi có kịp thứ sáu không. Kiên cần thêm một ngày và đề nghị thứ hai.
+
+== 8
+P Could you send me a quote? | Bạn gửi báo giá cho tôi được không? | Câu khách hàng thường dùng khi hỏi giá.
+P How many units do you need? | Bạn cần bao nhiêu chiếc? | Hỏi số lượng trước khi báo giá.
+P This part is in stock. | Linh kiện này còn hàng. | Cách báo hàng có sẵn trong kho.
+P It's out of stock at the moment. | Hiện mặt hàng này đã hết. | Báo hết hàng, ngầm cho biết chỉ là tạm thời.
+P The lead time is four weeks. | Thời gian chờ hàng là bốn tuần. | Nói khoảng thời gian từ lúc đặt đến lúc có hàng.
+P Your order was shipped this morning. | Đơn hàng của bạn đã được gửi sáng nay. | Nhấn vào đơn hàng, không cần nói ai gửi.
+P The price depends on the quantity. | Giá phụ thuộc vào số lượng. | Dùng khi chưa thể trả lời một con số cố định.
+P We can offer a five percent discount. | Chúng tôi có thể giảm năm phần trăm. | Mẫu này đưa ra một ưu đãi.
+P Please check the part number. | Vui lòng kiểm tra mã linh kiện. | Lời nhắc lịch sự để tránh đặt nhầm.
+P The stock level is updated every hour. | Số tồn kho được cập nhật mỗi giờ. | Mô tả việc hệ thống làm đều đặn.
+S Khách hỏi khi nào có hàng. | We expect new stock next Tuesday. | Chúng tôi dự kiến có hàng mới vào thứ ba tới.
+S Mặt hàng khách cần đã ngừng sản xuất. | We can suggest a similar part. | Chúng tôi có thể gợi ý một linh kiện tương tự.
+S Khách muốn đổi số lượng. | I'll update the quantity on your order. | Tôi sẽ cập nhật số lượng trong đơn của bạn.
+S Số liệu trên hệ thống không khớp với kho. | The system shows fifty, but we only have forty. | Hệ thống báo năm mươi, nhưng thực tế chỉ có bốn mươi.
+S Bạn báo thời hạn của báo giá. | This quote is valid for thirty days. | Báo giá này có hiệu lực trong ba mươi ngày.
+D Mai: Do you have this part in stock? Kiên: Yes, we have two hundred units. | Mai hỏi linh kiện còn hàng không. Kiên nói còn hai trăm chiếc.
+D Mai: Can you give us a discount? Kiên: Yes, if you order more than five hundred. | Mai hỏi có giảm giá không. Kiên đồng ý nếu đặt hơn năm trăm chiếc.
+D Mai: Where is my order? Kiên: It was shipped this morning. | Mai hỏi đơn hàng đang ở đâu. Kiên nói hàng đã được gửi sáng nay.
+
+== 9
+P Let's get started. | Chúng ta bắt đầu nhé. | Câu mở đầu buổi họp.
+P Today, I'd like to talk about our new website. | Hôm nay, tôi muốn nói về trang web mới. | Mẫu lịch sự để giới thiệu chủ đề trình bày.
+P There are three main points. | Có ba ý chính. | Cho người nghe biết trước bố cục.
+P In my opinion, the second option is better. | Theo tôi, phương án thứ hai tốt hơn. | Nêu ý kiến cá nhân một cách rõ ràng.
+P Let's move on to the next topic. | Hãy chuyển sang chủ đề tiếp theo. | Dùng để giữ nhịp cho buổi họp.
+P Does anyone have any questions? | Có ai có câu hỏi nào không? | Mời mọi người đặt câu hỏi.
+P As you can see, sales went up in May. | Như các bạn thấy, doanh số tăng trong tháng năm. | Dùng khi chỉ vào biểu đồ hoặc màn hình.
+P To sum up, we need more testing. | Tóm lại, chúng ta cần kiểm thử thêm. | Báo hiệu phần kết luận.
+P Who will take this task? | Ai sẽ nhận việc này? | Chốt người phụ trách trước khi kết thúc.
+P I'll send the notes after the meeting. | Tôi sẽ gửi ghi chú sau buổi họp. | Hứa việc sẽ làm ngay sau họp.
+S Bạn muốn xen vào một cách lịch sự. | Can I add something here? | Tôi bổ sung một ý được không?
+S Cuộc bàn luận đi quá xa. | Let's come back to the main topic. | Hãy quay lại chủ đề chính.
+S Bạn chưa trả lời được câu hỏi. | I'll check and get back to you. | Tôi sẽ kiểm tra rồi trả lời bạn.
+S Sắp hết giờ họp. | We have five minutes left. | Chúng ta còn năm phút.
+S Bạn xác nhận nhiệm vụ. | So Mai will write the report, and I will test the page. | Vậy Mai viết báo cáo, còn tôi kiểm thử trang.
+D Mai: What do you think about this plan? Kiên: In my opinion, it's too expensive. | Mai hỏi ý kiến về kế hoạch. Kiên cho rằng quá tốn kém.
+D Mai: Does anyone have any questions? Kiên: Yes. When do we start? | Mai hỏi có ai thắc mắc không. Kiên hỏi khi nào bắt đầu.
+D Mai: Who will take this task? Kiên: I can do it this week. | Mai hỏi ai nhận việc. Kiên nói tuần này mình làm được.
+
+== 10
+P The API returns a list of orders. | API trả về danh sách đơn hàng. | Mô tả kết quả của một chức năng.
+P We need to handle this error. | Chúng ta cần xử lý lỗi này. | Dùng khi mã chưa tính đến một trường hợp lỗi.
+P This function is too long. | Hàm này quá dài. | Nhận xét ngắn khi xem mã.
+P Let's split it into smaller parts. | Hãy tách nó thành các phần nhỏ hơn. | Đề xuất cách cải thiện sau khi nhận xét.
+P The tests are failing. | Các bài kiểm thử đang bị lỗi. | Báo tình trạng hiện tại của bộ kiểm thử.
+P We deploy every Wednesday. | Chúng tôi triển khai vào mỗi thứ tư. | Nói lịch cố định bằng thì hiện tại đơn.
+P We can roll back if something goes wrong. | Mình có thể quay về bản cũ nếu có sự cố. | Mẫu này nêu phương án dự phòng.
+P This change may affect other pages. | Thay đổi này có thể ảnh hưởng trang khác. | Nêu rủi ro ở mức có thể xảy ra.
+P It's faster because we cache the results. | Nó nhanh hơn vì mình lưu sẵn kết quả. | Giải thích lý do ngay trong câu.
+P Have you tested it on staging? | Bạn đã thử trên môi trường thử nghiệm chưa? | Hỏi về việc đã làm tính đến hiện tại.
+S Bạn giải thích một lựa chọn kỹ thuật. | I chose this library because it's simple. | Tôi chọn thư viện này vì nó đơn giản.
+S Bạn thấy một rủi ro bảo mật. | We shouldn't store passwords in plain text. | Mình không nên lưu mật khẩu dạng văn bản thường.
+S Truy vấn chạy chậm. | We need an index on this column. | Cột này cần có chỉ mục.
+S Bản triển khai gặp lỗi. | Let's roll back and check the logs. | Hãy quay về bản cũ rồi xem nhật ký.
+S Mã đã sẵn sàng để gộp. | It looks good to me. You can merge it. | Tôi thấy ổn rồi. Bạn gộp được.
+D Mai: Why is this page so slow? Kiên: It loads too much data at once. | Mai hỏi sao trang chậm thế. Kiên nói trang tải quá nhiều dữ liệu một lúc.
+D Mai: Have you tested it on staging? Kiên: Not yet. I'll do it this afternoon. | Mai hỏi đã thử trên môi trường thử nghiệm chưa. Kiên sẽ làm chiều nay.
+D Mai: What does this API return? Kiên: It returns a list of customers. | Mai hỏi API này trả về gì. Kiên nói trả về danh sách khách hàng.
+
+== 11
+P I see your point, but I'm worried about the time. | Tôi hiểu ý bạn, nhưng tôi lo về thời gian. | Công nhận ý người khác trước khi nêu lo ngại.
+P I'm not sure I agree. | Tôi không chắc là mình đồng ý. | Cách không tán thành nhẹ nhàng.
+P What is the top priority? | Ưu tiên hàng đầu là gì? | Hỏi để chọn việc nên làm trước.
+P We can't do both this week. | Tuần này mình không làm được cả hai. | Nói rõ giới hạn thay vì nhận hết việc.
+P Can we move the deadline to Monday? | Mình dời hạn sang thứ hai được không? | Đề nghị một mốc mới thật cụ thể.
+P How about a smaller first version? | Hay là làm bản đầu nhỏ hơn? | Mẫu này gợi ý một phương án thay thế.
+P If we skip this part, we can finish on time. | Nếu bỏ phần này, mình có thể xong đúng hạn. | Nêu điều đánh đổi và kết quả.
+P That works for me. | Vậy được với tôi. | Đồng ý ngắn gọn với một đề nghị.
+P Let's find a middle ground. | Hãy tìm một phương án dung hòa. | Dùng khi hai bên còn khác ý.
+P Can we agree on the next step? | Mình thống nhất bước tiếp theo được không? | Chốt lại để cuộc trao đổi có kết quả.
+S Khách muốn có mọi thứ ngay tuần này. | Which feature do you need first? | Bạn cần tính năng nào trước?
+S Bạn không đồng ý với một thiết kế. | I have a different idea. Can I explain it? | Tôi có ý khác. Tôi giải thích được không?
+S Bạn cần thêm người để kịp hạn. | We can finish on time if we get one more tester. | Mình kịp hạn nếu có thêm một người kiểm thử.
+S Cuộc tranh luận trở nên căng thẳng. | Let's take a short break and talk again. | Hãy nghỉ một lát rồi trao đổi tiếp.
+S Hai bên đã thống nhất. | Great. I'll write down what we agreed. | Tốt quá. Tôi sẽ ghi lại những gì đã thống nhất.
+D Mai: We need this by Wednesday. Kiên: Can we move the deadline to Friday? | Mai cần việc này trước thứ tư. Kiên xin dời hạn sang thứ sáu.
+D Mai: I want all five features. Kiên: How about starting with the top two? | Mai muốn cả năm tính năng. Kiên gợi ý bắt đầu với hai tính năng quan trọng nhất.
+D Mai: Friday is too late for us. Kiên: Then let's find a middle ground. How about Thursday? | Mai nói thứ sáu quá muộn. Kiên đề nghị dung hòa vào thứ năm.
+
+== 12
+P Good morning. Thanks for joining the call. | Chào buổi sáng. Cảm ơn mọi người đã tham gia. | Câu mở đầu cuộc gọi trực tuyến.
+P Can everyone hear me? | Mọi người nghe tôi rõ không? | Kiểm tra âm thanh trước khi vào nội dung.
+P Let me share my screen. | Để tôi chia sẻ màn hình. | Báo trước thao tác sắp làm.
+P You're on mute. | Bạn đang tắt tiếng. | Nhắc người khác bật tiếng khi họp.
+P Let me walk you through the new process. | Để tôi trình bày từng bước của quy trình mới. | Dùng khi hướng dẫn theo thứ tự.
+P I'm calling about your last order. | Tôi gọi về đơn hàng gần nhất của bạn. | Nêu lý do ngay đầu cuộc gọi.
+P I'm sorry for the inconvenience. | Tôi xin lỗi vì sự bất tiện này. | Lời xin lỗi lịch sự với khách hàng.
+P I'll fix it as soon as possible. | Tôi sẽ sửa sớm nhất có thể. | Cam kết xử lý khi chưa có giờ chính xác.
+P Is there anything else I can help you with? | Tôi còn giúp được gì cho bạn không? | Câu hỏi thường dùng trước khi kết thúc hỗ trợ.
+P Have a great weekend. | Chúc bạn cuối tuần vui vẻ. | Lời chào tạm biệt vào cuối tuần.
+S Bạn phỏng vấn cho một vị trí mới. | I enjoy solving problems and learning new tools. | Tôi thích giải quyết vấn đề và học công cụ mới.
+S Khách gọi vì không đăng nhập được. | I can reset your password right now. | Tôi có thể đặt lại mật khẩu cho bạn ngay.
+S Bạn trình bày sản phẩm cho khách. | This page shows all your orders in one place. | Trang này hiển thị mọi đơn hàng ở cùng một chỗ.
+S Bạn đến họp muộn. | Sorry I'm late. What did I miss? | Xin lỗi, tôi đến muộn. Tôi đã bỏ lỡ gì?
+S Bạn chào tạm biệt sau dự án. | It was great working with you. | Được làm việc với bạn thật tuyệt.
+D Mai: Hello, I can't log in to my account. Kiên: I'm sorry about that. Let me check it for you. | Mai không đăng nhập được. Kiên xin lỗi và kiểm tra giúp.
+D Mai: Can everyone hear me? Kiên: Yes, but we can't see your screen. | Mai hỏi mọi người có nghe rõ không. Kiên nói có, nhưng chưa thấy màn hình.
+D Mai: Why do you want this job? Kiên: I want to work on bigger projects. | Mai hỏi vì sao muốn công việc này. Kiên muốn làm những dự án lớn hơn.
