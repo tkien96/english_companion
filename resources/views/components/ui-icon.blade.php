@@ -16,6 +16,8 @@
         'queue' => 'M4 6h16M4 11h16M4 16h9m3-1 4 3-4 3z',
         'previous' => 'M7 5v14m11-14-9 7 9 7z',
         'next' => 'M17 5v14M6 5l9 7-9 7z',
+        'play' => 'M8 5v14l11-7z',
+        'pause' => 'M7 5h3v14H7zM14 5h3v14h-3z',
         'back' => 'M4 11a8 8 0 1 1 2 7M4 5v6h6',
         'forward' => 'M20 11a8 8 0 1 0-2 7m2-13v6h-6',
     ];

@@ -161,7 +161,9 @@ main:focus{outline:none}
 .player-transport{grid-area:transport;min-width:0}
 .controls,.player-tools{display:flex;align-items:center;justify-content:center;gap:var(--s1)}
 .player-tools{grid-area:tools;justify-content:flex-end}
-.play-button{min-width:92px;white-space:nowrap;min-height:42px}
+.play-button{display:inline-grid;place-items:center;flex:none;inline-size:48px;block-size:48px;padding:0;border-radius:50%}
+.play-button .ui-icon{grid-area:1/1;width:22px;height:22px;fill:currentColor}
+.play-button:not([data-playing]) .ui-icon:last-child,.play-button[data-playing] .ui-icon:first-child{visibility:hidden}
 .timeline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--s2);color:var(--muted);font-size:var(--type-caption);font-variant-numeric:tabular-nums;white-space:nowrap}
 /* Floats above the bar, so messages never change its height. */
 .player #status{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 26px);padding:var(--s1) var(--s3);font-size:var(--type-meta);margin:0;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-control);box-shadow:var(--shadow);pointer-events:none;z-index:1}

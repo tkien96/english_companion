@@ -9,7 +9,7 @@
             <button class="icon-button secondary-transport" id="previous-lesson" aria-label="Bài trước" title="Bài trước"><x-ui-icon name="previous"/></button>
             <button class="icon-button secondary-transport" id="previous" aria-label="Đoạn trước" title="Đoạn trước"><x-ui-icon name="previous"/></button>
             <button class="icon-button" id="back" aria-label="Tua lùi" title="Tua lùi"><x-ui-icon name="back"/></button>
-            <button class="primary play-button" id="play">Phát</button>
+            <button class="primary play-button" id="play" type="button" aria-label="Phát" title="Phát"><x-ui-icon name="play"/><x-ui-icon name="pause"/></button>
             <button class="icon-button" id="forward" aria-label="Tua tới" title="Tua tới"><x-ui-icon name="forward"/></button>
             <button class="icon-button secondary-transport" id="next" aria-label="Đoạn sau" title="Đoạn sau"><x-ui-icon name="next"/></button>
             <button class="icon-button secondary-transport" id="next-lesson" aria-label="Bài sau" title="Bài sau"><x-ui-icon name="next"/></button>

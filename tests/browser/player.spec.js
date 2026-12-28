@@ -84,7 +84,7 @@ test('voices change without the bar jumping and seeking spans the lesson', async
         const seen = window.seen = { heights: new Set(), labels: [], back: 0 };
         const seek = document.getElementById('seek');
         let last = 0;
-        new MutationObserver(() => seen.labels.push(document.getElementById('play').textContent)).observe(document.getElementById('play'), { childList: true });
+        new MutationObserver(() => seen.labels.push(document.getElementById('play').title)).observe(document.getElementById('play'), { attributeFilter: ['title'] });
         (function frame() {
             seen.heights.add(document.querySelector('.player').offsetHeight);
             if (Number(seek.value) < last) seen.back++;

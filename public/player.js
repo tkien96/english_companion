@@ -233,7 +233,10 @@ function stopClock(save = true) {
 // The label follows what the listener asked for, so it stays put while one segment gives way to the next.
 function showPlaying(playing) {
     const label = playing ? 'Tạm dừng' : 'Phát';
-    if (byId('play').textContent !== label) byId('play').textContent = label;
+    if (byId('play').title === label) return;
+    byId('play').title = label;
+    byId('play').setAttribute('aria-label', label);
+    byId('play').toggleAttribute('data-playing', playing);
 }
 
 function preload() {
@@ -428,7 +431,7 @@ async function seekLesson(ms) {
     const target = Math.max(0, Math.min(total, ms));
     const at = Math.max(0, starts.findLastIndex(start => start <= target));
     if (at === index) return seek(target - starts[at]);
-    const playing = byId('play').textContent !== 'Phát';
+    const playing = byId('play').hasAttribute('data-playing');
     stopClock();
     loadSegment(at, target - starts[at]);
     if (playing) await play();
