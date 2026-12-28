@@ -59,7 +59,7 @@ class ReviewController extends Controller
             ])];
     }
 
-    /** The source sentence of each due item, followed by its explanation when the lesson has one. */
+    /** The source sentence of each due item, followed by the translation and explanation the lesson reads after it. */
     private function recapSegments(Request $request)
     {
         $sources = DB::table('review_items')->join('knowledge', 'knowledge.id', '=', 'review_items.knowledge_id')
@@ -80,9 +80,9 @@ class ReviewController extends Controller
                 $script = $scripts->get($revision, collect())->values();
                 $at = $script->search(fn ($segment) => $segment->spoken === $source->spoken && $segment->language === $source->language);
                 if ($at !== false && $playable($script[$at])) {
-                    $note = $script->get($at + 1);
+                    $notes = $script->slice($at + 1)->takeWhile(fn ($segment) => $segment->type === 'explanation' && $playable($segment));
 
-                    return $playable($note) && $note->type === 'explanation' ? [$script[$at], $note] : [$script[$at]];
+                    return [$script[$at], ...$notes];
                 }
             }
 

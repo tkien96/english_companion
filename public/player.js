@@ -356,7 +356,7 @@ function renderTrack() {
     const panel = byId('transcript');
     panel.replaceChildren(panelHeader('Bản chép lời', () => setPanel('transcript', false, true)), ...manifest.segments.map((cue, at) => {
         const label = cue.type === 'silence' ? 'Khoảng nghỉ luyện phản xạ' : cue.spoken;
-        const button = control(label + (cue.translation ? ' · ' + cue.translation : ''), () => moveSegment(at));
+        const button = control(label + (cue.translation && cue.translation !== manifest.segments[at + 1]?.spoken ? ' · ' + cue.translation : ''), () => moveSegment(at));
         button.setAttribute('aria-current', String(at === index));
         const row = document.createElement('article');
         row.append(button);

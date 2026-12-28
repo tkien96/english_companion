@@ -72,6 +72,16 @@ class CurriculumTest extends TestCase
             ->assertJsonPath('segments.0.spoken', 'I work as a web developer.')->assertJsonPath('segments.0.revision', $revision)
             ->assertJsonPath('segments.1.type', 'explanation');
         $this->get('/review')->assertOk()->assertSee('data-play-recap', false);
+
+        // A translation read aloud as its own segment joins the recap and is shown once in the transcript.
+        $sentence = $segments->firstWhere('spoken', 'I work as a web developer.');
+        DB::table('segments')->where('revision_id', $revision)->where('position', '>', $sentence->position)->increment('position', 100);
+        DB::table('segments')->insert(['revision_id' => $revision, 'position' => $sentence->position + 1, 'type' => 'explanation',
+            'language' => 'vi-VN', 'spoken' => $sentence->translation, 'path' => 'audio/fixture.mp3', 'duration' => 2000]);
+        $this->getJson('/manifest/recap')->assertOk()->assertJsonCount(5, 'segments')
+            ->assertJsonPath('segments.1.spoken', $sentence->translation);
+        $lesson = DB::table('revisions')->where('id', $revision)->value('lesson_id');
+        $this->assertSame(1, substr_count($this->get('/lessons/'.$lesson)->assertOk()->getContent(), $sentence->translation));
         $this->actingAs(User::factory()->create())->getJson('/manifest/recap')->assertUnprocessable();
     }
 
