@@ -14,7 +14,7 @@
             <button class="icon-button secondary-transport" id="next" aria-label="Đoạn sau" title="Đoạn sau"><x-ui-icon name="next"/></button>
             <button class="icon-button secondary-transport" id="next-lesson" aria-label="Bài sau" title="Bài sau"><x-ui-icon name="next"/></button>
         </div>
-        <div class="timeline"><span id="elapsed">0:00</span><input aria-label="Vị trí trong phân đoạn" type="range" id="seek" min="0" max="0" value="0"><span id="total">0:00</span></div>
+        <div class="timeline"><span id="elapsed">0:00</span><input aria-label="Vị trí trong bài" type="range" id="seek" min="0" max="0" value="0"><span id="total">0:00</span></div>
     </div>
     <div class="player-tools">
         <select id="speed" aria-label="Tốc độ phát" title="Tốc độ phát">@foreach([0.75,1,1.25,1.5,2] as $rate)<option value="{{ $rate }}">{{ $rate }}×</option>@endforeach</select>

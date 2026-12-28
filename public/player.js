@@ -9,6 +9,8 @@ let requests = Promise.resolve(), navigation = 0, changing = false;
 const ledgerKey = 'companion:ledger:' + document.body.dataset.user;
 const ledgerLimit = 3000;
 let ledgerMemory = null, flushing = false, opening = 0;
+let starts = [], total = 0, waitingNotice = 0, transcriptOf = null;
+const clips = new Map(); // Audio of the coming segments, held in memory so that voices change without a pause.
 const status = message => {
     if (byId('status').textContent !== message) byId('status').textContent = message;
 };
@@ -20,7 +22,7 @@ function showSync(label) {
 
 function refreshResume() {
     const current = segment();
-    const seconds = current ? clock(offset() + manifest.segments.slice(0, index).reduce((sum, cue) => sum + cue.duration, 0)) : '';
+    const seconds = current ? clock(lessonOffset()) : '';
     const resume = document.querySelector('[data-resume]');
     const browse = document.querySelector('[data-resume-empty]');
     if (resume && browse) {
@@ -143,6 +145,7 @@ function currentPosition() {
 
 function segment() { return manifest?.segments[index]; }
 function offset() { return seekTo ?? Math.round(audio.currentTime * 1000); }
+function lessonOffset() { return starts[index] + Math.min(offset(), segment().duration); }
 function clock(ms) {
     const seconds = Math.max(0, Math.floor(ms / 1000));
     return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
@@ -172,7 +175,7 @@ function checkpoint(leaving = false) {
     if (event) writeLedger([...readLedger(), { event, segment_id: position.segment_id, ended_at: Date.now(), duration, from, to }]);
     const pending = { ...position, token, sequence: token ? ++sequence : 0, event, ended_at: Date.now(), duration, from, to };
     writeLocal(pending);
-    showSync(!token || !navigator.onLine ? 'Lưu trên thiết bị' : 'Đang đồng bộ');
+    showSync(!token || !navigator.onLine ? 'Lưu trên thiết bị' : syncLabel === 'Lưu trên thiết bị' ? '' : syncLabel);
     if (!token || !navigator.onLine) return;
     if (leaving) void sendProgress(pending);
     else requests = requests.then(() => sendProgress(pending));
@@ -215,6 +218,7 @@ async function play() {
         }
         await audio.play();
     } catch {
+        showPlaying(false);
         status('Không thể phát. Kiểm tra kết nối rồi bấm Phát để thử lại.');
     }
 }
@@ -224,7 +228,29 @@ function stopClock(save = true) {
     active = false;
     markingAt = 0;
     if (save && !changing) checkpoint();
-    byId('play').textContent = 'Phát';
+}
+
+// The label follows what the listener asked for, so it stays put while one segment gives way to the next.
+function showPlaying(playing) {
+    const label = playing ? 'Tạm dừng' : 'Phát';
+    if (byId('play').textContent !== label) byId('play').textContent = label;
+}
+
+function preload() {
+    const coming = manifest.segments.slice(index + 1, index + 4).map(cue => cue.src);
+    for (const [src, clip] of clips) {
+        if (coming.includes(src) || src === segment().src) continue;
+        if (clip.url) URL.revokeObjectURL(clip.url);
+        clips.delete(src);
+    }
+    for (const src of coming) {
+        if (clips.has(src)) continue;
+        const clip = {};
+        clips.set(src, clip);
+        fetch(src).then(response => response.ok ? response.blob() : Promise.reject()).then(blob => {
+            if (clips.get(src) === clip) clip.url = URL.createObjectURL(blob);
+        }).catch(() => { if (clips.get(src) === clip) clips.delete(src); });
+    }
 }
 
 function loadSegment(next, position = 0) {
@@ -234,7 +260,7 @@ function loadSegment(next, position = 0) {
     active = false;
     markingAt = 0;
     seekTo = position;
-    audio.src = segment().src;
+    audio.src = clips.get(segment().src)?.url ?? segment().src;
     audio.playbackRate = Number(byId('speed').value);
     renderTrack();
     changing = false;
@@ -247,14 +273,18 @@ async function openLesson(id, position = null, autoplay = false, mode = 'bilingu
     if (mode === 'english') next.segments = next.segments.filter(cue => cue.language.startsWith('en-'));
     stopClock();
     manifest = next;
+    total = 0;
+    starts = next.segments.map(cue => (total += cue.duration) - cue.duration);
     const found = next.revision === position?.revision_id
         ? next.segments.findIndex(item => item.id === position.segment_id) : -1;
     loadSegment(Math.max(0, found), found < 0 ? 0 : position.offset);
     if (position && found < 0) {
+        showPlaying(false);
         status('Bài đã đổi phiên bản. Bạn có thể nghe lại từ đầu.');
         return;
     }
     if (autoplay) await play();
+    else showPlaying(false);
 }
 
 // Only the position is resent. Its listening time is already in the ledger.
@@ -294,6 +324,7 @@ async function moveLesson(direction, wrap = false) {
         try { await openLesson(item.lesson_id, null, true); return; }
         catch (error) { if (![404, 422].includes(error.code)) throw error; }
     }
+    if (audio.paused) showPlaying(false);
     status('Không còn bài có audio theo hướng này.');
 }
 
@@ -352,16 +383,18 @@ function renderTrack() {
     byId('track').textContent = manifest.title;
     byId('track').title = manifest.title;
     showSync(syncLabel);
-    byId('seek').max = item.duration;
+    byId('seek').max = total;
     const panel = byId('transcript');
-    panel.replaceChildren(panelHeader('Bản chép lời', () => setPanel('transcript', false, true)), ...manifest.segments.map((cue, at) => {
+    if (transcriptOf !== manifest) panel.replaceChildren(panelHeader('Bản chép lời', () => setPanel('transcript', false, true)), ...manifest.segments.map((cue, at) => {
         const label = cue.type === 'silence' ? 'Khoảng nghỉ luyện phản xạ' : cue.spoken;
-        const button = control(label + (cue.translation && cue.translation !== manifest.segments[at + 1]?.spoken ? ' · ' + cue.translation : ''), () => moveSegment(at));
-        button.setAttribute('aria-current', String(at === index));
+        const button = control(label + (cue.translation && !manifest.segments[at + 1]?.spoken?.endsWith(cue.translation) ? ' · ' + cue.translation : ''), () => moveSegment(at));
         const row = document.createElement('article');
         row.append(button);
         return row;
     }));
+    transcriptOf = manifest;
+    panel.querySelectorAll('article button').forEach((button, at) => button.setAttribute('aria-current', String(at === index)));
+    if (!panel.hidden && !panel.contains(document.activeElement)) panel.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest' });
     updateTimeline();
     refreshResume();
     updateTransport();
@@ -370,14 +403,14 @@ function renderTrack() {
 function updateTimeline() {
     const item = segment();
     if (!item) return;
-    byId('seek').value = offset();
-    const time = clock(offset());
+    byId('seek').value = lessonOffset();
+    const time = clock(lessonOffset());
     if (byId('elapsed').textContent !== time) {
         byId('elapsed').textContent = time;
         refreshResume();
     }
-    byId('total').textContent = clock(item.duration);
-    if (active && item.type === 'silence') status('Nghĩ câu trả lời · còn ' + Math.ceil((item.duration - offset()) / 1000 / audio.playbackRate) + ' giây');
+    if (byId('total').textContent !== clock(total)) byId('total').textContent = clock(total);
+    if (active && item.type === 'silence') status((manifest.segments[index - 1]?.language.startsWith('en-') ? 'Nói theo' : 'Nghĩ câu trả lời') + ' · còn ' + Math.ceil((item.duration - offset()) / 1000 / audio.playbackRate) + ' giây');
 }
 
 function seek(ms) {
@@ -386,6 +419,19 @@ function seek(ms) {
     checkpoint();
     active = false;
     audio.currentTime = Math.max(0, Math.min(segment().duration, ms)) / 1000;
+}
+
+// Position within the whole lesson, which may be in another segment.
+async function seekLesson(ms) {
+    if (!segment()) return;
+    const target = Math.max(0, Math.min(total, ms));
+    const at = Math.max(0, starts.findLastIndex(start => start <= target));
+    if (at === index) return seek(target - starts[at]);
+    const playing = byId('play').textContent !== 'Phát';
+    stopClock();
+    loadSegment(at, target - starts[at]);
+    if (playing) await play();
+    else checkpoint();
 }
 
 function run(action) {
@@ -403,22 +449,28 @@ audio.addEventListener('playing', () => {
     active = true;
     markingAt = performance.now();
     mediaFrom = offset();
-    byId('play').textContent = 'Tạm dừng';
+    clearTimeout(waitingNotice);
+    showPlaying(true);
     status('');
     checkpoint();
+    preload();
 });
 audio.addEventListener('timeupdate', () => { accumulate(); updateTimeline(); });
 audio.addEventListener('pause', () => {
-    if (!audio.paused || changing || audio.readyState === 0) return;
+    // At the end of a segment the "ended" handler decides what comes next.
+    if (!audio.paused || changing || audio.ended || audio.readyState === 0) return;
+    clearTimeout(waitingNotice);
     stopClock();
+    showPlaying(false);
 });
 audio.addEventListener('waiting', () => {
     stopClock(false);
-    byId('play').textContent = audio.paused ? 'Phát' : 'Tạm dừng';
-    if (!audio.paused) status('Đang tải audio…');
+    clearTimeout(waitingNotice);
+    waitingNotice = setTimeout(() => { if (!audio.paused && !active) status('Đang tải audio…'); }, 400);
 });
 audio.addEventListener('error', () => {
     stopClock(false);
+    showPlaying(false);
     status('Không tải được audio. Bấm Phát để thử lại.');
 });
 audio.addEventListener('seeked', () => {
@@ -434,11 +486,12 @@ audio.addEventListener('seeked', () => {
 audio.addEventListener('ended', () => run(async () => {
     stopClock();
     const repeat = byId('repeat').value;
-    if (repeat === 'stop-segment') return;
+    if (repeat === 'stop-segment') return showPlaying(false);
     if (repeat === 'segment') return moveSegment(index);
     if (index + 1 < manifest.segments.length) return moveSegment(index + 1);
     if (repeat === 'lesson') return moveSegment(0);
     if (repeat !== 'stop-lesson' && (prefs.auto_next !== false || repeat === 'queue')) return moveLesson(1, repeat === 'queue');
+    showPlaying(false);
 }));
 setInterval(() => {
     if (active) { accumulate(); checkpoint(); }
@@ -467,9 +520,9 @@ byId('play').onclick = () => run(() => {
     if (audio.error) { seekTo = offset(); audio.load(); }
     return play();
 });
-byId('seek').onchange = event => seek(Number(event.target.value));
-byId('back').onclick = () => seek(offset() - Number(byId('jump').value) * 1000);
-byId('forward').onclick = () => seek(offset() + Number(byId('jump').value) * 1000);
+byId('seek').onchange = event => run(() => seekLesson(Number(event.target.value)));
+byId('back').onclick = () => run(() => segment() && seekLesson(lessonOffset() - Number(byId('jump').value) * 1000));
+byId('forward').onclick = () => run(() => segment() && seekLesson(lessonOffset() + Number(byId('jump').value) * 1000));
 byId('previous').onclick = () => run(() => moveSegment(index - 1));
 byId('next').onclick = () => run(() => moveSegment(index + 1));
 byId('previous-lesson').onclick = () => run(() => moveLesson(-1));

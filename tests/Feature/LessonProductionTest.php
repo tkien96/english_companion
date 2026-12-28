@@ -76,7 +76,7 @@ class LessonProductionTest extends TestCase
                 $label = "week {$day->week_id} day {$day->number}: {$segment->spoken}";
                 // Translations are read aloud right after the English line.
                 if ($segment->translation) {
-                    $this->assertSame($segment->translation, $segments[$at + 1]->spoken, $label);
+                    $this->assertMatchesRegularExpression('/^(Nghĩa là|Nội dung hội thoại): '.preg_quote($segment->translation, '/').'$/u', $segments[$at + 1]->spoken, $label);
                 }
                 $vietnamese = (bool) preg_match('/[à-ỹđ]/u', mb_strtolower(str_replace('Kiên', '', $segment->spoken)));
                 if ($segment->type !== 'silence') {

@@ -66,3 +66,10 @@ Workspace ban đầu trống và chưa có Git checkout. Đã khởi tạo ứng
 - `RoadmapScripts` ghép kịch bản từ `resources/scripts/roadmap.txt`, nội dung soạn sẵn cho 84 ngày, không gọi AI lúc bấm. Bản dịch là phân đoạn riêng. Câu tiếng Việt không chứa cụm tiếng Anh, vì giọng Việt của Piper đọc tiếng Anh kém.
 - `LocalSpeech` gọi `tools/speech/speak.py`. Bài dừng ở bản nháp, editor nghe thử rồi xuất bản.
 - PHPUnit 13 test và Playwright 6 kịch bản trên Chrome đạt. Đã bấm nút thật trên bản sao dữ liệu: bài 27 phân đoạn xong sau khoảng 15 giây. Chưa có người nghe duyệt giọng đọc của 84 ngày.
+
+## Đợt 28/12/2026 · Player liền mạch và lời dẫn
+
+- Player tải sẵn ba đoạn kế tiếp vào bộ nhớ (`preload()` trong `public/player.js`). Khoảng lặng do tải giữa hai đoạn đo trên Chrome giảm từ khoảng 510 ms xuống dưới 120 ms.
+- Thanh thời gian và nút tua tính theo cả bài. Thông báo nổi phía trên nên không làm đổi chiều cao player.
+- Mỗi câu trong bài theo lộ trình có thứ tự: tiếng Anh, “Nghĩa là”, “Cách dùng”, nghe lại, khoảng lặng để nói theo. Hội thoại dùng lời dẫn “Nội dung hội thoại”.
+- Bốn bài trong database local đã có revision mới theo cấu trúc này. Bản sao trước đó nằm ở `storage/app/private/backups/`.

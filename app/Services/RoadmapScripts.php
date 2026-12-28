@@ -25,7 +25,7 @@ class RoadmapScripts
             $day === 1 => $this->learn(array_slice($patterns, 0, 5)),
             $day === 2 => $this->learn(array_slice($patterns, 5)),
             $day === 3 => array_merge(...array_map(fn ($item) => [
-                $this->vietnamese('explanation', 'Tình huống. '.$item[0]), ...$this->sentence($item[1], $item[2]), $this->english($item[1]),
+                $this->vietnamese('explanation', 'Tình huống: '.$item[0]), ...$this->sentence($item[1], $item[2]), ...$this->shadow($item[1]),
             ], $situations)),
             $day === 4, $day === 6 && ! $situations => array_merge(...array_map(fn ($item) => [
                 ...$this->sentence($item[0], $item[1], 'dialogue'), $this->english($item[0], 'dialogue'),
@@ -37,6 +37,9 @@ class RoadmapScripts
                 ...array_map($this->recall(...), [$patterns[1], $patterns[4], $patterns[7]])),
         };
 
+        $guide = $day <= 3 || $day <= count($lessons)
+            ? [$this->vietnamese('explanation', 'Với mỗi câu, bạn nghe tiếng Anh, nghe nghĩa, nghe lại, rồi nói theo thành tiếng trong khoảng lặng.')] : [];
+
         return [
             'week_id' => $week->id, 'day' => $day, 'title' => mb_substr($week->title.' · '.$description, 0, 180), 'objective' => $week->objective,
             'category' => match (true) {
@@ -46,14 +49,14 @@ class RoadmapScripts
                 in_array($week->id, [2, 5, 6, 8, 10], true) => 'it',
                 default => 'office',
             },
-            'segments' => [$this->vietnamese('intro', "Tuần {$week->id}, ngày {$day}. ".rtrim($description, '.').'. '.$week->objective), ...$segments],
+            'segments' => [$this->vietnamese('intro', "Tuần {$week->id}, ngày {$day}. ".rtrim($description, '.').'. '.$week->objective), ...$guide, ...$segments],
         ];
     }
 
     private function learn(array $patterns): array
     {
         $segments = array_map(fn ($item) => [
-            ...$this->sentence($item[0], $item[1]), $this->vietnamese('explanation', $item[2]), $this->english($item[0]),
+            ...$this->sentence($item[0], $item[1]), $this->vietnamese('explanation', 'Cách dùng: '.$item[2]), ...$this->shadow($item[0]),
         ], $patterns);
 
         return array_merge(...$segments, ...array_map($this->recall(...), array_slice($patterns, 0, 2)));
@@ -62,7 +65,20 @@ class RoadmapScripts
     /** An English line followed by its translation, read aloud as a separate segment. */
     private function sentence(string $english, string $translation, string $type = 'sentence'): array
     {
-        return [$this->english($english, $type) + ['translation' => $translation], $this->vietnamese('explanation', $translation)];
+        $lead = $type === 'dialogue' ? 'Nội dung hội thoại: ' : 'Nghĩa là: ';
+
+        return [$this->english($english, $type) + ['translation' => $translation], $this->vietnamese('explanation', $lead.$translation)];
+    }
+
+    /** The line once more, then a pause long enough to say it aloud. */
+    private function shadow(string $english): array
+    {
+        return [$this->english($english), ['type' => 'silence', 'language' => 'vi-VN', 'pause' => self::shadowPause($english)]];
+    }
+
+    public static function shadowPause(string $english): int
+    {
+        return min(8000, max(3000, 1500 + 500 * count(explode(' ', $english))));
     }
 
     private function recall(array $item): array

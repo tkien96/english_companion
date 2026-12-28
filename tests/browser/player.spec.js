@@ -53,7 +53,7 @@ test('publishes real MP3, preserves app shell and resumes in a new browser conte
     await expect.poll(() => separate.locator('audio').evaluate(node => node.currentTime)).toBeGreaterThan(0);
     expect(Math.abs(await separate.locator('audio').evaluate(node => node.currentTime) - saved)).toBeLessThan(2);
     await separate.getByRole('button', { name: 'Đoạn sau' }).click();
-    await expect(separate.getByRole('status')).toContainText('Nghĩ câu trả lời');
+    await expect(separate.getByRole('status')).toContainText('Nói theo');
     await separate.getByRole('button', { name: 'Tạm dừng' }).click();
     const paused = await separate.locator('audio').evaluate(node => node.currentTime);
     await expect.poll(() => separate.locator('audio').evaluate(node => node.currentTime)).toBe(paused);
@@ -73,6 +73,36 @@ test('publishes real MP3, preserves app shell and resumes in a new browser conte
     await expect.poll(() => media.evaluate(node => node.currentTime)).toBeGreaterThan(beforeSeek + 9);
     expect(await media.evaluate(node => node.paused)).toBeTruthy();
     await separate.close();
+});
+
+test('voices change without the bar jumping and seeking spans the lesson', async ({ page }) => {
+    await login(page);
+    const pause = { type: 'silence', language: 'vi-VN', pause: 1500 };
+    const lesson = await publish(page, 'Smooth fixture', [pause, pause, pause, pause]);
+    await page.goto('/lessons/' + lesson);
+    await page.evaluate(() => {
+        const seen = window.seen = { heights: new Set(), labels: [], back: 0 };
+        const seek = document.getElementById('seek');
+        let last = 0;
+        new MutationObserver(() => seen.labels.push(document.getElementById('play').textContent)).observe(document.getElementById('play'), { childList: true });
+        (function frame() {
+            seen.heights.add(document.querySelector('.player').offsetHeight);
+            if (Number(seek.value) < last) seen.back++;
+            last = Number(seek.value);
+            requestAnimationFrame(frame);
+        })();
+    });
+    await page.getByRole('button', { name: 'Phát từ đầu' }).click();
+    const context = page.locator('#track-context');
+    await expect(context).toContainText('Đoạn 4/4', { timeout: 15000 });
+    expect(await page.locator('.player audio').getAttribute('src')).toMatch(/^blob:/);
+    expect(await page.evaluate(() => ({ heights: window.seen.heights.size, labels: window.seen.labels, back: window.seen.back })))
+        .toEqual({ heights: 1, labels: ['Tạm dừng'], back: 0 });
+    await page.getByRole('button', { name: 'Tạm dừng' }).click();
+    await page.getByRole('button', { name: 'Tua lùi' }).click();
+    await expect(context).toContainText('Đoạn 1/4');
+    await expect(page.locator('#total')).toHaveText('0:06');
+    expect(await page.locator('.player audio').evaluate(node => node.paused)).toBe(true);
 });
 
 test('mobile navigation, keyboard panels and theme persist across screens', async ({ page }) => {
