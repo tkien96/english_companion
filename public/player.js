@@ -398,10 +398,44 @@ function renderTrack() {
     }));
     transcriptOf = manifest;
     panel.querySelectorAll('article button').forEach((button, at) => button.setAttribute('aria-current', String(at === index)));
-    if (!panel.hidden && !panel.contains(document.activeElement)) panel.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest' });
     updateTimeline();
     refreshResume();
     updateTransport();
+}
+
+// Keep the line being read in view, unless the reader has just scrolled somewhere else.
+let scrolledAt = -Infinity, gliding = 0;
+const noteScroll = event => {
+    // Pressing the page's scrollbar targets the root element.
+    if (event.type !== 'pointerdown' || event.target === document.documentElement || event.target.classList?.contains('panel')) {
+        scrolledAt = performance.now();
+        gliding++;
+    }
+};
+for (const type of ['wheel', 'touchmove', 'pointerdown']) document.addEventListener(type, noteScroll, { passive: true });
+document.addEventListener('keydown', event => {
+    if (['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].includes(event.key)) noteScroll(event);
+});
+// Scrolls by hand because the browser's own smooth scroll can win over the reader's wheel.
+function glide(area, line, run) {
+    const top = area === document.scrollingElement ? 0 : area.getBoundingClientRect().top;
+    const box = line.getBoundingClientRect();
+    const from = area.scrollTop, distance = box.top - top - (area.clientHeight - box.height) / 2;
+    const began = performance.now(), length = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 350;
+    requestAnimationFrame(function step(now) {
+        if (run !== gliding) return;
+        const part = Math.min(1, Math.max(0, now - began) / length);
+        area.scrollTo({ top: from + distance * part * (2 - part), behavior: 'instant' });
+        if (part < 1) requestAnimationFrame(step);
+    });
+}
+function followTranscript() {
+    if (performance.now() - scrolledAt < 5000) return;
+    const run = ++gliding;
+    for (const line of document.querySelectorAll('[data-cue][aria-current=true], #transcript [aria-current=true]')) {
+        // Lines in a closed panel have no size.
+        if (line.getClientRects().length) glide(line.closest('#transcript') ?? document.scrollingElement, line, run);
+    }
 }
 
 function updateTimeline() {
@@ -458,6 +492,7 @@ audio.addEventListener('playing', () => {
     status('');
     checkpoint();
     preload();
+    followTranscript();
 });
 audio.addEventListener('timeupdate', () => { accumulate(); updateTimeline(); });
 audio.addEventListener('pause', () => {
@@ -541,6 +576,7 @@ for (const panel of panelNames) {
             byId(panel).append(panelHeader('Bản chép lời', () => setPanel(panel, false, true)), 'Chọn một bài để xem bản chép lời.');
         }
         setPanel(panel, open, true);
+        if (open && panel === 'transcript') byId(panel).querySelector('[aria-current=true]')?.scrollIntoView({ block: 'center' });
     };
 }
 byId('player-options').addEventListener('toggle', () => {
@@ -617,6 +653,7 @@ async function navigate(url, push) {
     toggleNavigation(false);
     refreshResume();
     if (push) history.pushState({}, '', url);
+    gliding++;
     window.scrollTo(0, 0);
     byId('content').tabIndex = -1;
     byId('content').focus({ preventScroll: true });

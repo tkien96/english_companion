@@ -105,6 +105,28 @@ test('voices change without the bar jumping and seeking spans the lesson', async
     expect(await page.locator('.player audio').evaluate(node => node.paused)).toBe(true);
 });
 
+test('the transcript follows the line being read unless the reader scrolls', async ({ page }) => {
+    await page.setViewportSize({ width: 1000, height: 600 });
+    await login(page);
+    const pause = { type: 'silence', language: 'vi-VN', pause: 1000 };
+    const lesson = await publish(page, 'Follow fixture', Array(16).fill(pause));
+    await page.goto('/lessons/' + lesson);
+    const current = page.locator('[data-cue][aria-current=true]');
+    await page.getByRole('button', { name: 'Phát từ đầu' }).click();
+    await expect(current).toBeVisible();
+    await page.locator('#transcript-toggle').click();
+    await page.locator('#transcript article button').nth(11).click();
+    await expect(current).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#transcript [aria-current=true]')).toBeInViewport({ ratio: 1 });
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(200);
+    await page.keyboard.press('Escape');
+    await page.mouse.move(600, 300);
+    await page.mouse.wheel(0, -5000);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+    await page.waitForTimeout(2500);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+});
+
 test('mobile navigation, keyboard panels and theme persist across screens', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await login(page);
